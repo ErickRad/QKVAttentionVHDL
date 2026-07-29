@@ -1,0 +1,269 @@
+{
+  "seq_len": 4,
+  "d_model": 4,
+  "frac_bits": 8,
+  "inv_sqrt_dk_int": 128,
+  "tolerance_lsb": 2,
+  "comparisons": {
+    "Q_BASE": {
+      "name": "Q_BASE",
+      "ok": true,
+      "max_abs_diff": 2,
+      "actual_fixed": [
+        [
+          150,
+          -296,
+          -295,
+          -129
+        ],
+        [
+          169,
+          -362,
+          547,
+          -19
+        ],
+        [
+          140,
+          -865,
+          296,
+          -431
+        ],
+        [
+          -229,
+          338,
+          202,
+          141
+        ]
+      ],
+      "expected_fixed": [
+        [
+          152,
+          -296,
+          -296,
+          -130
+        ],
+        [
+          168,
+          -362,
+          547,
+          -19
+        ],
+        [
+          139,
+          -865,
+          296,
+          -431
+        ],
+        [
+          -231,
+          338,
+          202,
+          141
+        ]
+      ],
+      "diff_fixed": [
+        [
+          2,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "K_BASE": {
+      "name": "K_BASE",
+      "ok": true,
+      "max_abs_diff": 2,
+      "actual_fixed": [
+        [
+          -297,
+          -458,
+          -210,
+          64
+        ],
+        [
+          607,
+          94,
+          -177,
+          -532
+        ],
+        [
+          -32,
+          83,
+          448,
+          -346
+        ],
+        [
+          222,
+          442,
+          634,
+          -35
+        ]
+      ],
+      "expected_fixed": [
+        [
+          -297,
+          -456,
+          -209,
+          64
+        ],
+        [
+          606,
+          94,
+          -178,
+          -531
+        ],
+        [
+          -34,
+          83,
+          450,
+          -345
+        ],
+        [
+          222,
+          441,
+          634,
+          -34
+        ]
+      ],
+      "diff_fixed": [
+        [
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ]
+    },
+    "V_BASE": {
+      "name": "V_BASE",
+      "ok": true,
+      "max_abs_diff": 2,
+      "actual_fixed": [
+        [
+          175,
+          254,
+          -181,
+          207
+        ],
+        [
+          -52,
+          48,
+          260,
+          -440
+        ],
+        [
+          494,
+          183,
+          901,
+          270
+        ],
+        [
+          113,
+          -100,
+          345,
+          144
+        ]
+      ],
+      "expected_fixed": [
+        [
+          176,
+          255,
+          -180,
+          207
+        ],
+        [
+          -54,
+          47,
+          258,
+          -440
+        ],
+        [
+          494,
+          182,
+          902,
+          270
+        ],
+        [
+          113,
+          -101,
+          346,
+          145
+        ]
+      ],
+      "diff_fixed": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "paths": {
+    "feature_map": "sim/inference/feature_map.csv",
+    "positional_encoding": "sim/inference/positional_encoding.csv",
+    "feature_map_plus_pe": "sim/inference/feature_map_plus_pe.csv",
+    "q_base": "sim/inference/q_base.csv",
+    "k_base": "sim/inference/k_base.csv",
+    "v_base": "sim/inference/v_base.csv",
+    "q_with_pe": "sim/inference/q_with_pe.csv",
+    "k_with_pe": "sim/inference/k_with_pe.csv",
+    "v_with_pe": "sim/inference/v_with_pe.csv"
+  }
+}

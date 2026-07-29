@@ -1,0 +1,6 @@
+metric,value,unit
+latency_cycles,141,cycles
+latency_ns,1.41e3,ns
+clk_period_ns,1.0e1,ns
+throughput,7.092198581560283e5,inferencias/s
+errors,0,count

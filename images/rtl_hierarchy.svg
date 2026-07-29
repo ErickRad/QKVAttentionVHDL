@@ -1,0 +1,84 @@
+<svg width="900" height="950" viewBox="0 0 680 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#3d3d3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="680" height="720" fill="#ffffff"/>
+
+  <!-- Top-level container -->
+  <rect x="40" y="30" width="600" height="650" rx="20" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+  <text x="60" y="58" font-size="16" font-weight="bold" fill="#2C2C2A">attention_top</text>
+  <text x="60" y="76" font-size="12" fill="#5F5E5A">FSM mestre + 4 estágios do pipeline (single-head scaled dot-product attention)</text>
+
+  <!-- Q K V stage -->
+  <g>
+    <rect x="70" y="100" width="120" height="56" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+    <text x="130" y="124" font-size="13" font-weight="bold" text-anchor="middle" fill="#26215C">u_proj_q</text>
+    <text x="130" y="142" font-size="11" text-anchor="middle" fill="#3C3489">linear_proj</text>
+  </g>
+  <g>
+    <rect x="280" y="100" width="120" height="56" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+    <text x="340" y="124" font-size="13" font-weight="bold" text-anchor="middle" fill="#26215C">u_proj_k</text>
+    <text x="340" y="142" font-size="11" text-anchor="middle" fill="#3C3489">linear_proj</text>
+  </g>
+  <g>
+    <rect x="490" y="100" width="120" height="56" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+    <text x="550" y="124" font-size="13" font-weight="bold" text-anchor="middle" fill="#26215C">u_proj_v</text>
+    <text x="550" y="142" font-size="11" text-anchor="middle" fill="#3C3489">linear_proj</text>
+  </g>
+  <text x="340" y="184" font-size="11" text-anchor="middle" fill="#5F5E5A">Q, K, V = X·Wq / X·Wk / X·Wv  (3 instâncias em paralelo)</text>
+
+  <line x1="130" y1="156" x2="130" y2="200" stroke="#3d3d3a" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="340" y1="156" x2="340" y2="200" stroke="#3d3d3a" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="550" y1="156" x2="550" y2="200" stroke="#3d3d3a" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="130" y1="200" x2="550" y2="200" stroke="#3d3d3a" stroke-width="1"/>
+  <line x1="340" y1="200" x2="340" y2="230" stroke="#3d3d3a" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- QK^T -->
+  <g>
+    <rect x="200" y="230" width="280" height="56" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+    <text x="340" y="254" font-size="13" font-weight="bold" text-anchor="middle" fill="#04342C">u_matmul_qkt</text>
+    <text x="340" y="272" font-size="11" text-anchor="middle" fill="#085041">linear_proj — scores = Q · Kᵀ (K transposto comb.)</text>
+  </g>
+
+  <line x1="340" y1="286" x2="340" y2="320" stroke="#3d3d3a" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- softmax -->
+  <g>
+    <rect x="200" y="320" width="280" height="56" rx="10" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
+    <text x="340" y="344" font-size="13" font-weight="bold" text-anchor="middle" fill="#4A1B0C">u_softmax</text>
+    <text x="340" y="362" font-size="11" text-anchor="middle" fill="#712B13">scale_softmax — max da linha + escala 1/√dk + softmax estavel</text>
+  </g>
+
+  <line x1="340" y1="376" x2="340" y2="410" stroke="#3d3d3a" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- weighted sum -->
+  <g>
+    <rect x="200" y="410" width="280" height="56" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+    <text x="340" y="434" font-size="13" font-weight="bold" text-anchor="middle" fill="#26215C">u_weighted_sum</text>
+    <text x="340" y="452" font-size="11" text-anchor="middle" fill="#3C3489">linear_proj — output = attn_weights · V</text>
+  </g>
+
+  <line x1="340" y1="466" x2="340" y2="500" stroke="#3d3d3a" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="340" y="516" font-size="11" text-anchor="middle" fill="#5F5E5A">attn_out (seq_len × d_k)</text>
+
+  <!-- Internal MAC detail -->
+  <rect x="120" y="540" width="440" height="120" rx="14" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+  <text x="140" y="562" font-size="13" font-weight="bold" fill="#2C2C2A">Dentro de cada linear_proj (5 instâncias no total)</text>
+
+  <g>
+    <rect x="150" y="580" width="130" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+    <text x="215" y="602" font-size="12" font-weight="bold" text-anchor="middle" fill="#042C53">gen_mac ×G_PARALLEL</text>
+    <text x="215" y="620" font-size="10" text-anchor="middle" fill="#0C447C">até MAX_PARALLEL=8</text>
+  </g>
+  <line x1="280" y1="608" x2="340" y2="608" stroke="#3d3d3a" stroke-width="1" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="340" y="580" width="150" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+    <text x="415" y="602" font-size="12" font-weight="bold" text-anchor="middle" fill="#042C53">mac_unit</text>
+    <text x="415" y="620" font-size="10" text-anchor="middle" fill="#0C447C">MAC único, acumulador de 32 bits</text>
+  </g>
+
+  <text x="340" y="694" font-size="11" text-anchor="middle" fill="#5F5E5A">5 instâncias de linear_proj: Q, K, V, Q·Kᵀ, attn·V — sem compartilhamento de recursos entre estágios</text>
+</svg>

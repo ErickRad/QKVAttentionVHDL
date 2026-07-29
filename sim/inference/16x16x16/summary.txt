@@ -1,0 +1,9 @@
+feature_map=sim/inference/16x16x16/feature_map.csv
+positional_encoding=sim/inference/16x16x16/positional_encoding.csv
+feature_map_plus_pe=sim/inference/16x16x16/feature_map_plus_pe.csv
+q_linear=sim/inference/16x16x16/q_linear.csv
+k_linear=sim/inference/16x16x16/k_linear.csv
+v_linear=sim/inference/16x16x16/v_linear.csv
+comparison_q=sim/inference/16x16x16/comparison_q.csv
+comparison_k=sim/inference/16x16x16/comparison_k.csv
+comparison_v=sim/inference/16x16x16/comparison_v.csv
